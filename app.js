@@ -7,7 +7,9 @@ const app = express();
 
 app.use(express.json()); // Parse JSON bodies
 app.use(cors("*")); // The * here helps the url to be access the API from Anywhere
-
+app.get('/', (req, res) => {
+  res.send('Todo API is running. Visit /todos');
+});
 let todos = [
   { id: 1, task: 'Learn Node.js', completed: false },
   { id: 2, task: 'Build CRUD API', completed: false },
