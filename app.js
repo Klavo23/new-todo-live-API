@@ -46,6 +46,11 @@ app.post('/todos', (req, res) => {
   res.status(201).json(newTodo); // Echo back
 });
 
+app.get('/todos/completed', (req, res) => {
+  const completed = todos.filter((t) => t.completed);
+  res.json(completed); // Custom Read!
+});
+
 // PATCH Update – Partial
 app.patch('/todos/:id', (req, res) => {
   const todo = todos.find((t) => t.id === parseInt(req.params.id)); // Array.find()
@@ -64,10 +69,6 @@ app.delete('/todos/:id', (req, res) => {
   res.status(204).send(); // Silent success
 });
 
-app.get('/todos/completed', (req, res) => {
-  const completed = todos.filter((t) => t.completed);
-  res.json(completed); // Custom Read!
-});
 // To Handle anything that goes wrong in the server
 app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Server error!' });
